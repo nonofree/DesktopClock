@@ -44,18 +44,64 @@ python desktop_clock.py
 ## 项目结构
 ```
 desktop-clock/
-├── desktop_clock.py    # 主程序文件
-├── requirements.txt    # 依赖包列表
-└── README.md          # 项目说明
+├── desktop_clock.py           # 基础版时钟 (PyQt5)
+├── advanced_desktop_clock.py  # 高级版时钟 (PyQt5 + 系统托盘)
+├── tkinter_desktop_clock.py   # 跨平台版时钟 (tkinter)
+├── requirements.txt           # PyQt5依赖包列表
+├── install_dependencies.py    # 依赖检查和安装脚本
+├── test_environment.py        # 环境测试脚本
+├── run_clock.bat             # Windows启动脚本
+└── README.md                 # 项目说明
 ```
+
+## 版本说明
+
+项目提供三个版本的桌面时钟：
+
+### 1. 基础版 (`desktop_clock.py`)
+- **适用平台**: Windows
+- **依赖**: PyQt5, pywin32
+- **功能**: 基本时间显示、透明背景、点击穿透
+- **特点**: 轻量级，功能简单
+
+### 2. 高级版 (`advanced_desktop_clock.py`)
+- **适用平台**: Windows
+- **依赖**: PyQt5, pywin32  
+- **功能**: 全部基础功能 + 系统托盘 + 设置界面 + 多种自定义选项
+- **特点**: 功能丰富，可自定义字体、颜色、位置等
+
+### 3. 跨平台版 (`tkinter_desktop_clock.py`)
+- **适用平台**: Windows, Linux, macOS
+- **依赖**: tkinter (Python内置)
+- **功能**: 基本时间显示、透明效果、拖拽移动、右键设置
+- **特点**: 无需额外依赖，跨平台兼容
 
 ## 使用说明
 
-1. **启动程序**：运行`python desktop_clock.py`
-2. **时钟显示**：时钟会自动显示在屏幕右下角
-3. **透明效果**：时钟具有半透明背景，不会完全遮挡桌面
-4. **点击穿透**：可以正常点击时钟下方的桌面图标
-5. **退出程序**：使用Ctrl+C或任务管理器结束进程
+### Windows系统 (推荐)
+1. **安装依赖**: 运行 `python install_dependencies.py` 检查并安装依赖
+2. **启动程序**: 双击 `run_clock.bat` 或运行以下命令
+   ```bash
+   # 基础版
+   python desktop_clock.py
+   
+   # 高级版 (推荐)
+   python advanced_desktop_clock.py
+   ```
+
+### 其他系统 (Linux/macOS)
+```bash
+# 跨平台版
+python3 tkinter_desktop_clock.py
+```
+
+### 功能特性
+- **时钟显示**: 实时显示当前时间和日期
+- **透明效果**: 半透明背景，不遮挡桌面
+- **点击穿透**: (Windows版本) 不影响桌面图标点击
+- **拖拽移动**: (跨平台版本) 可拖拽调整位置
+- **系统托盘**: (高级版) 最小化到系统托盘
+- **自定义设置**: 字体、颜色、透明度、位置等
 
 ## 自定义选项
 
